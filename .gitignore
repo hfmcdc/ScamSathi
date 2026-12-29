@@ -1,0 +1,10 @@
+# Secrets and signing keys
+.env
+*.jks
+*.keystore
+key.properties
+# Build output
+build/
+.dart_tool/
+__pycache__/
+.venv/
