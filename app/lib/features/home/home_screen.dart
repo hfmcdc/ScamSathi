@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
+import '../analyse_message/analyse_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -18,12 +19,14 @@ class HomeScreen extends StatelessWidget {
           icon: Icons.sms,
           title: 'Check a message',
           subtitle: 'SMS, WhatsApp or email',
+          screen: AnalyseScreen(),
         ),
         const SizedBox(height: 12),
         const _ActionButton(
           icon: Icons.link,
           title: 'Check a link',
           subtitle: 'A website address you are unsure about',
+          screen: _LinkScreen(),
         ),
         const SizedBox(height: 24),
         Text(
@@ -40,11 +43,13 @@ class _ActionButton extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
+    required this.screen,
   });
 
   final IconData icon;
   final String title;
   final String subtitle;
+  final Widget screen;
 
   @override
   Widget build(BuildContext context) {
@@ -55,12 +60,7 @@ class _ActionButton extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => Scaffold(
-              appBar: AppBar(title: Text(title)),
-              body: const Center(child: Text('This screen is not built yet.')),
-            ),
-          ),
+          MaterialPageRoute<void>(builder: (_) => screen),
         ),
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -81,6 +81,18 @@ class _ActionButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _LinkScreen extends StatelessWidget {
+  const _LinkScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Check a link')),
+      body: const Center(child: Text('This screen is not built yet.')),
     );
   }
 }
