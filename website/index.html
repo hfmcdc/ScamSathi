@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamSathi: check before you trust</title>
+<style>
+  body{margin:0;font:18px/1.55 system-ui,sans-serif;color:#0b1f3a;background:#fff}
+  header{background:#0b1f3a;color:#fff;padding:48px 20px}
+  .wrap{max-width:720px;margin:auto}
+  h1{font-size:clamp(2rem,7vw,3rem);line-height:1.15;margin:0 0 12px}
+  section{padding:24px 20px}
+  .sms{background:#dce8fa;border-radius:16px 16px 16px 4px;padding:20px}
+  mark{background:#ffd666;color:#0b1f3a}
+  .btn{display:inline-block;background:#fff;color:#0b1f3a;font-weight:700;border:2px solid #fff;border-radius:10px;padding:14px 24px;text-decoration:none}
+  .btn[aria-disabled=true]{background:transparent;color:#fff}
+  li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Got a strange message? Check before you trust it.</h1>
+  <p>ScamSathi is an Android app, now being built, to help you spot possible scams.</p>
+  <a id="download" class="btn" aria-disabled="true">Android app coming soon</a>
+</div></header>
+<main class="wrap">
+  <section>
+    <h2>What a warning sign looks like</h2>
+    <p class="sms">Your account will be <mark>blocked today</mark>. <mark>Share your OTP</mark> to keep it active.</p>
+    <p>It threatens you, rushes you and asks for a secret. Do not reply.</p>
+  </section>
+  <section>
+    <h2>Planned features</h2>
+    <ul>
+      <li>Check SMS, WhatsApp messages and emails that you paste in.</li>
+      <li>Check suspicious website links without opening them.</li>
+      <li>See why something looks suspicious and what to do next.</li>
+      <li>Use it in English, Malayalam or Hindi.</li>
+      <li>Find official reporting steps.</li>
+      <li>Keep a scan history that you can delete.</li>
+    </ul>
+    <p>No app can promise that a message or website is safe. ScamSathi will never ask for your OTP, password or UPI PIN.</p>
+  </section>
+  <section>
+    <h2>Lost money?</h2>
+    <p>Call your bank and the 1930 cybercrime helpline now, or report at cybercrime.gov.in.</p>
+  </section>
+</main>
+<script>
+  // Paste the release link here once a signed APK exists:
+  // https://github.com/USER/REPO/releases/latest/download/scamsathi.apk
+  const APK_URL = "";
+  if (APK_URL) {
+    const button = document.getElementById("download");
+    button.href = APK_URL;
+    button.textContent = "Download APK";
+    button.removeAttribute("aria-disabled");
+  }
+</script>
+</body>
+</html>
